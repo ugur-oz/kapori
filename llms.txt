@@ -1,0 +1,42 @@
+# Kapori
+
+> Kapori is an Android order book app for home bakers and small makers: orders, deposits, delivery dates, quotes, receipts and a price calculator. It works offline, needs no account and shows no ads. Status (2026-12-20): in testing, not yet public on Google Play.
+
+## What it does
+- Orders in three steps: Customer, products, delivery date. Add options like flavour, size and extras, each with its own price difference.
+- Deposits and what is still owed: Record the deposit and every payment after it. Each order shows total, paid and remaining.
+- Today, tomorrow, this week: See what is due today and tomorrow, a weekly production list, and a warning for orders delivered but not yet paid.
+- Calendar with day capacity: Set how many orders you take in a day. Kapori shows when a day is full, and you can mark closed days.
+- Quotes and receipts as PDF: Make a quote or a receipt and share it on WhatsApp. They are not tax invoices.
+- Price calculator: Ingredients, packaging and your time, plus overhead and profit, give a suggested price you can save to a product.
+- Customer notes: Keep allergy and special-request notes for each customer, and add inspiration photos.
+- Reminders and backup: Delivery reminders the day before and on the morning. Back up to your own Google Drive or to a file.
+
+## What it does not do
+- No online order form. You enter the orders yourself.
+- It records payments; it does not take card payments.
+- No tax invoices or e-invoices.
+- Android only for now, and no sync between devices.
+
+## Price and availability
+- Is Kapori free? Yes. Everything in the app today is free and there are no ads. A paid Pro plan may come later for new features; what is free today stays free.
+- Do I need an account or internet? No. Kapori works without an account and offline, and your data stays on your phone. Only the optional backup to your own Google Drive needs internet.
+- Can customers pay through Kapori? No. Kapori records the deposits and payments you receive. It does not collect money. You can show your payment details to the customer, also as a QR code.
+- Is the PDF a tax invoice? No. Kapori makes quotes and receipts. They are not tax invoices.
+- Is there an iPhone version? Not yet. Kapori is for Android.
+- Which languages and currencies? English, Portuguese, Spanish, Turkish, German and French. You choose your own currency.
+- When can I download it? Kapori is in testing now. Its Google Play page is not public yet.
+
+## Price calculator formula
+cost = ingredients + packaging + (hours × hourly rate); real cost = cost + overhead % of cost; price = real cost + profit % of real cost. Defaults: overhead 10%, profit 20%. These defaults are starting values, not advice.
+
+## Pages
+- [Kapori (English)](https://ugur-oz.github.io/kapori/)
+- [Kapori (Português)](https://ugur-oz.github.io/kapori/pt/)
+- [Kapori (Türkçe)](https://ugur-oz.github.io/kapori/tr/)
+- [Kapori (Español)](https://ugur-oz.github.io/kapori/es/)
+- [Cake pricing calculator (English)](https://ugur-oz.github.io/kapori/cake-pricing-calculator/)
+- [Calculadora de preço de bolo (Português)](https://ugur-oz.github.io/kapori/pt/calculadora-de-preco-de-bolo/)
+- [Pasta fiyatı hesaplama (Türkçe)](https://ugur-oz.github.io/kapori/tr/pasta-fiyat-hesaplama/)
+- [Calculadora de precios para pasteles (Español)](https://ugur-oz.github.io/kapori/es/calculadora-de-precios-de-pasteles/)
+- [Privacy policy](https://ugur-oz.github.io/kapori/privacy.html)
