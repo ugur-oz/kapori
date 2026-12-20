@@ -7,4 +7,5 @@
 - Hesaplayıcı: `assets/calc.js`, uygulamadaki `lib/domain/pricing.dart` ile aynı formül.
 - Uygulama Google Play'de herkese açılınca `tools/content.py` içinde `PLAY_LIVE = True` yapıp yeniden üret: "yakında" rozeti mağaza düğmesine döner.
 - `privacy.html` ve `store/` elle tutulur; üretici dokunmaz.
-- PT ve ES metinlerini anadili biri kontrol etmedi. PT ve ES sayfalarındaki bazı ekran görüntüleri İngilizce.
+- PT ve ES metinlerini anadili biri kontrol etmedi.
+- Ekran görüntüleri: uygulama reposundaki `store-shots.yml` iş akışının `kapori-store-shots` çıktısından (`play/<dil>/`), 540×960 webp.

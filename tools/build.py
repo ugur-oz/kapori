@@ -125,9 +125,13 @@ def build_home(lang):
     path = home_path(lang)
     a = rel(path, "assets/")
     names = ["today", "detail", "pdf", "calendar", "money"]
+    alts = list(L["shot_alt"])
+    if not os.path.exists(os.path.join(ROOT, "assets/shots", f"pdf-{L['shots']}.webp")):
+        # Bu dilde PDF görseli yok: yerine sipariş listesi.
+        names[2], alts[2] = "orders", L["orders_alt"]
     shots = "".join(
         f'<img src="{a}shots/{n}-{L["shots"]}.webp" alt="{e(alt)}" width="270" height="480" loading="lazy">'
-        for n, alt in zip(names[1:], L["shot_alt"][1:])
+        for n, alt in zip(names[1:], alts[1:])
     )
     feats = "".join(f"<li><h3>{e(t)}</h3><p>{e(p)}</p></li>" for t, p in L["features"])
     nots = "".join(f"<li>{e(x)}</li>" for x in L["not"])
