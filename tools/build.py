@@ -12,6 +12,7 @@ from datetime import date
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from content import BASE, CURRENCIES, EXAMPLE, LANGS, PLAY_ID, PLAY_LIVE  # noqa: E402
+from tour import TOUR  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TODAY = date.today().isoformat()
@@ -116,6 +117,7 @@ def app_ld(lang):
         "operatingSystem": "Android", "applicationCategory": "BusinessApplication",
         "description": L["home_desc"], "url": BASE + home_path(lang),
         "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+        "screenshot": [f"{BASE}assets/shots/{r[0]}-{lang}.webp" for r in TOUR[lang]["rows"]],
         "inLanguage": ["en", "pt", "es", "tr", "de", "fr"],
     }
 
@@ -124,16 +126,15 @@ def build_home(lang):
     L = LANGS[lang]
     path = home_path(lang)
     a = rel(path, "assets/")
-    names = ["today", "detail", "pdf", "calendar", "money"]
-    alts = list(L["shot_alt"])
-    if not os.path.exists(os.path.join(ROOT, "assets/shots", f"pdf-{L['shots']}.webp")):
-        # Bu dilde PDF görseli yok: yerine sipariş listesi.
-        names[2], alts[2] = "orders", L["orders_alt"]
-    shots = "".join(
-        f'<img src="{a}shots/{n}-{L["shots"]}.webp" alt="{e(alt)}" width="270" height="480" loading="lazy">'
-        for n, alt in zip(names[1:], alts[1:])
-    )
-    feats = "".join(f"<li><h3>{e(t)}</h3><p>{e(p)}</p></li>" for t, p in L["features"])
+    T = TOUR[lang]
+    rows = ""
+    for n, h, p, li in T["rows"]:
+        hgt = 401 if n == "calculator" else 480
+        rows += (
+            f'<div class="tour"><img src="{a}shots/{n}-{lang}.webp" alt="Kapori: {e(h)}" width="270" height="{hgt}" loading="lazy">'
+            f'<div><h3>{e(h)}</h3><p>{e(p)}</p><ul class="plain">{"".join(f"<li>{e(x)}</li>" for x in li)}</ul></div></div>'
+        )
+    more = "".join(f"<li><h3>{e(t)}</h3><p>{e(p)}</p></li>" for t, p in T["more"])
     nots = "".join(f"<li>{e(x)}</li>" for x in L["not"])
     badges = "".join(f"<li>{e(b)}</li>" for b in L["badges"])
     if L["shots"] == lang or lang == "en":
@@ -144,7 +145,6 @@ def build_home(lang):
         hero_img = f'<div class="phone"><img src="{a}shots/calculator-{lang}.webp" alt="{e(L["calc_h1"])}: Kapori" width="270" height="401"></div>'
     else:
         hero_img = f'<div class="phone promo"><img src="{a}shots/today-{L["shots"]}.webp" alt="{e(L["shot_alt"][0])}" width="270" height="480"></div>'
-    note = f'<p class="muted center">{e(L["shots_note"])}</p>' if L.get("shots_note") else ""
     body = f"""{header(lang, path, 'home')}
 <main>
 <section class="hero"><div class="wrap hero-grid">
@@ -154,8 +154,9 @@ def build_home(lang):
 <p><a class="btn ghost" href="{rel(path, calc_path(lang))}">{e(L['cta_calc'])} →</a></p></div>
 {hero_img}
 </div></section>
-<section id="features" class="wrap sec"><h2>{e(L['features_h'])}</h2><ul class="grid">{feats}</ul></section>
-<section class="band"><div class="wrap sec"><h2>{e(L['shots_h'])}</h2>{note}<div class="strip">{shots}</div></div></section>
+<section class="wrap sec narrow"><h2>{e(T['what_h'])}</h2><p>{e(T['what'])}</p></section>
+<section id="features" class="band"><div class="wrap sec"><h2>{e(L['features_h'])}</h2>{rows}</div></section>
+<section class="wrap sec"><h2>{e(T['more_h'])}</h2><ul class="grid">{more}</ul></section>
 <section class="wrap sec narrow"><h2>{e(L['not_h'])}</h2><ul class="plain">{nots}</ul></section>
 <section id="faq" class="wrap sec narrow"><h2>{e(L['faq_h'])}</h2>{faq_html(L['faq'])}</section>
 <section class="cta-band"><div class="wrap sec center"><h2>{e(L['nav'][1])}</h2>
@@ -269,7 +270,7 @@ def build_sitemap():
 def write(path, text):
     full = os.path.join(ROOT, path)
     os.makedirs(os.path.dirname(full) or ROOT, exist_ok=True)
-    with open(full, "w", encoding="utf-8") as f:
+    with open(full, "w", encoding="utf-8", newline="\n") as f:
         f.write(text)
     print("wrote", path)
 

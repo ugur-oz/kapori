@@ -92,3 +92,10 @@ details p{margin:0 0 12px;color:#3d4a5c}
 }
 @media (max-width:380px){.fields{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.tour{display:grid;grid-template-columns:270px 1fr;gap:48px;align-items:center;max-width:860px;margin:0 auto;padding:26px 0}
+.tour:nth-of-type(even){grid-template-columns:1fr 270px}
+.tour:nth-of-type(even) img{order:2}
+.tour img{border-radius:20px;box-shadow:0 14px 34px rgba(20,40,66,.18)}
+.tour h3{font-size:1.4rem}
+@media(max-width:640px){.tour,.tour:nth-of-type(even){grid-template-columns:1fr;gap:18px;justify-items:center}.tour:nth-of-type(even) img{order:0}}
