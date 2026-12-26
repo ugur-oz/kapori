@@ -1,6 +1,6 @@
 # Kapori
 
-> Kapori is an Android order book app for home bakers and small makers: orders, deposits, delivery dates, quotes, receipts and a price calculator. It works offline, needs no account and shows no ads. Status (2026-12-25): in testing, not yet public on Google Play.
+> Kapori is an Android order book app for home bakers and small makers: orders, deposits, delivery dates, quotes, receipts and a price calculator. It works offline, needs no account and shows no ads. Status (2026-12-26): in testing, not yet public on Google Play.
 
 ## What it does
 - Orders in three steps: Customer, products, delivery date. Add options like flavour, size and extras, each with its own price difference.
